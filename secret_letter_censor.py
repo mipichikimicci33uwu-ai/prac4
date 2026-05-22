@@ -52,6 +52,8 @@ def censor_text(text: str) -> str:
     text = PERSON_PATTERN.sub(CENSORED, text)
     text = SINGLE_NAME_PATTERN.sub(CENSORED, text)
 
+    text = re.sub(r"(?:\[censored\][,\s]*){2,}", CENSORED + " ", text)
+
     return text
 
 

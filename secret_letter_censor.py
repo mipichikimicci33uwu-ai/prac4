@@ -1,5 +1,23 @@
+import re
 import sys
 from pathlib import Path
+
+
+CENSORED = "[censored]"
+
+
+PHONE_PATTERN = re.compile(
+    r"(?<!\d)(?:\+7|8)"
+    r"[\s\-]?\(?\d{3}\)?"
+    r"[\s\-]?\d{3}"
+    r"[\s\-]?\d{2}"
+    r"[\s\-]?\d{2}(?!\d)"
+)
+
+
+def censor_text(text: str) -> str:
+    text = PHONE_PATTERN.sub(CENSORED, text)
+    return text
 
 
 def read_text_file(file_path: Path) -> str:
@@ -15,7 +33,8 @@ def main() -> None:
     output_path = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("output.txt")
 
     original_text = read_text_file(input_path)
-    write_text_file(output_path, original_text)
+    censored_text = censor_text(original_text)
+    write_text_file(output_path, censored_text)
 
     print("Обработка завершена.")
     print(f"Исходный файл: {input_path}")

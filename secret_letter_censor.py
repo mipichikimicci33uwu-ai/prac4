@@ -14,9 +14,14 @@ PHONE_PATTERN = re.compile(
     r"[\s\-]?\d{2}(?!\d)"
 )
 
+PERSON_PATTERN = re.compile(
+    r"\b[А-ЯЁ][а-яё]+(?:-[А-ЯЁ][а-яё]+)?\s+[А-ЯЁ][а-яё]+(?:-[А-ЯЁ][а-яё]+)?\b"
+)
+
 
 def censor_text(text: str) -> str:
     text = PHONE_PATTERN.sub(CENSORED, text)
+    text = PERSON_PATTERN.sub(CENSORED, text)
     return text
 
 

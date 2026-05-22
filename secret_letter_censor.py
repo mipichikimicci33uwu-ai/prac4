@@ -6,6 +6,25 @@ from pathlib import Path
 CENSORED = "[censored]"
 
 
+GEO_KEYWORDS_PATTERN = re.compile(
+    r"\b("
+    r"город|г\.|улица|ул\.|проспект|пр-т|переулок|пер\.|площадь|пл\.|"
+    r"дом|д\.|корпус|корп\.|квартира|кв\.|область|край|район|"
+    r"республика|страна|поселок|посёлок|деревня"
+    r")\s+[А-ЯЁA-Z][а-яёa-zA-ZА-ЯЁ\-]+"
+    r"(?:\s+[А-ЯЁA-Z][а-яёa-zA-ZА-ЯЁ\-]+)?",
+    re.IGNORECASE,
+)
+
+GEO_NAMES_PATTERN = re.compile(
+    r"\b("
+    r"Россия|Московская область|Москва|Санкт-Петербург|Нижний Новгород|"
+    r"Химки|Казань|Екатеринбург|Новосибирск|Самара|Воронеж|Краснодар|"
+    r"Тверская|Молодежная|Молодёжная"
+    r")\b",
+    re.IGNORECASE,
+)
+
 PHONE_PATTERN = re.compile(
     r"(?<!\d)(?:\+7|8)"
     r"[\s\-]?\(?\d{3}\)?"
@@ -28,8 +47,11 @@ SINGLE_NAME_PATTERN = re.compile(
 
 def censor_text(text: str) -> str:
     text = PHONE_PATTERN.sub(CENSORED, text)
+    text = GEO_KEYWORDS_PATTERN.sub(CENSORED, text)
+    text = GEO_NAMES_PATTERN.sub(CENSORED, text)
     text = PERSON_PATTERN.sub(CENSORED, text)
     text = SINGLE_NAME_PATTERN.sub(CENSORED, text)
+
     return text
 
 
